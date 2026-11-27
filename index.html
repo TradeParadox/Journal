@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('tpd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}try{var q=(location.search.match(/skin=(gold|aurora|emerald)/)||[])[1],k=q||localStorage.getItem('tpd-skin')||'gold';if(!/^(gold|aurora|emerald)$/.test(k))k='gold';document.documentElement.setAttribute('data-skin',k);if(q)localStorage.setItem('tpd-skin',q)}catch(e){document.documentElement.setAttribute('data-skin','gold')}</script>
-<meta name="site-version" content="v8-2026-11-27">
+<meta name="site-version" content="v9-2026-11-27">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sreejith Trade Paradox | Trading mentorship and journal</title>
 <meta name="description" content="Trading mentorship in risk, patience and process for Indian stocks, crypto and forex, by Sreejith. Includes a free trading journal and backtester.">
@@ -586,7 +586,7 @@ document.addEventListener('click',function(){m.classList.remove('on')});document
 <footer>
   <div class="wrap">
     <img src="logo-mark.svg" alt="Sreejith Trade Paradox">
-    <p>Site version 8. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 9. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
@@ -679,7 +679,7 @@ $$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){if(e.
 window.addEventListener('pageshow',function(){document.body.classList.remove('leaving')});
 
 /* social links from social.js */
-(function(){var S=window.SOCIAL||{},nm={instagram:'Instagram',youtube:'YouTube',x:'X',telegram:'Telegram'},hint={instagram:'Daily trade thoughts',youtube:'Lessons and reviews',x:'Short notes',telegram:'Direct messages and updates'},box=$('#soc'),any=false;
+(function(){var S=window.SOCIAL||{},nm={instagram:'Instagram',youtube:'YouTube',x:'X',telegram:'Telegram',discord:'Discord'},hint={instagram:'Daily trade thoughts',youtube:'Lessons and reviews',x:'Short notes',telegram:'Direct messages and updates',discord:'The trader community'},box=$('#soc'),any=false;
   Object.keys(nm).forEach(function(k){if(S[k]){any=true;var a=document.createElement('a');a.href=S[k];a.target='_blank';a.rel='noopener';a.innerHTML=nm[k]+'<span>'+hint[k]+'</span>';box.appendChild(a)}});
   if(!any)box.innerHTML='<p class="none">Social links will appear here soon.</p>';
   window.__ask=S.telegram||S.instagram||'';
