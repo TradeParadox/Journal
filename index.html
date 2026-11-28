@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('tpd-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}try{var q=(location.search.match(/skin=(gold|aurora|emerald)/)||[])[1],k=q||localStorage.getItem('tpd-skin')||'gold';if(!/^(gold|aurora|emerald)$/.test(k))k='gold';document.documentElement.setAttribute('data-skin',k);if(q)localStorage.setItem('tpd-skin',q)}catch(e){document.documentElement.setAttribute('data-skin','gold')}</script>
-<meta name="site-version" content="v9-2026-11-27">
+<meta name="site-version" content="v10-2026-11-28">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sreejith Trade Paradox | Trading mentorship and journal</title>
 <meta name="description" content="Trading mentorship in risk, patience and process for Indian stocks, crypto and forex, by Sreejith. Includes a free trading journal and backtester.">
@@ -345,7 +345,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;line-hei
 .soc a span{font-family:var(--disp);font-size:15px}
 .soc a::before{height:1px;width:0}
 .soc a:hover::before{width:40px}
-footer img{border-radius:0}.brand .mk{background:transparent;padding:0;width:44px;height:44px;border-radius:0;box-shadow:none}.brand .mk img{width:100%;height:100%;display:block}.ph{background:#070707}
+footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{justify-content:flex-start}.mem h2{margin-top:14px}.brand .mk{background:transparent;padding:0;width:44px;height:44px;border-radius:0;box-shadow:none}.brand .mk img{width:100%;height:100%;display:block}.ph{background:#070707}
 @media(max-width:600px){.eye{letter-spacing:.2em;font-size:11px;white-space:nowrap;gap:10px}.eye::before,.eye::after{width:22px}}
 
 /* ===== skins ===== */
@@ -431,7 +431,7 @@ document.addEventListener('click',function(){m.classList.remove('on')});document
 <header class="hdr" id="topbar">
   <a class="brand" href="#top" aria-label="Sreejith Trade Paradox, home"><span class="mk"><img src="favicon.svg" alt=""></span><span class="bn">Sreejith Trade Paradox</span></a>
   <nav id="railnav" aria-label="Sections">
-    <a href="#method">Method</a><a href="#about">About</a><a href="#mentorship">Mentorship</a><a href="#sizing">Risk lab</a><a href="#journal">Journal</a><a href="#contact">Contact</a>
+    <a href="#method">Method</a><a href="#about">About</a><a href="#mentorship">Mentorship</a><a href="#sizing">Risk lab</a><a href="#journal">Journal</a><a href="#contact">Contact</a><a href="members.html" data-go>Members</a>
   </nav>
   <div class="tr">
     <div class="sk"><button id="skin" aria-label="Choose website style" aria-haspopup="true" aria-expanded="false"><i></i></button><div class="skm" id="skm" role="radiogroup" aria-label="Website style"><button role="radio" data-skin="gold"><i></i>Classic Gold</button><button role="radio" data-skin="aurora"><i></i>Forest Aurora</button><button role="radio" data-skin="emerald"><i></i>Emerald Ledger</button></div></div>
@@ -441,7 +441,7 @@ document.addEventListener('click',function(){m.classList.remove('on')});document
   </div>
 </header>
 <nav class="mmenu" id="mmenu" aria-label="Sections">
-  <a href="#method">Method</a><a href="#about">About</a><a href="#mentorship">Mentorship</a><a href="#sizing">Risk lab</a><a href="#journal">Journal</a><a href="#contact">Contact</a>
+  <a href="#method">Method</a><a href="#about">About</a><a href="#mentorship">Mentorship</a><a href="#sizing">Risk lab</a><a href="#journal">Journal</a><a href="#contact">Contact</a><a href="members.html" data-go>Members</a>
 </nav>
 
 <main id="top">
@@ -581,12 +581,21 @@ document.addEventListener('click',function(){m.classList.remove('on')});document
     <div class="soc" id="soc"></div>
   </div>
 </section>
+
+<section class="sec mem" id="members">
+  <div class="wrap">
+    <div class="eye">Members</div>
+    <h2>Already a member?</h2>
+    <p class="lead">Sign in with Discord to open the members area. Access follows your role in the server.</p>
+    <div class="cta"><a class="btn solid mag" href="members.html" data-go><span>Member login</span></a></div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <img src="logo-mark.svg" alt="Sreejith Trade Paradox">
-    <p>Site version 9. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 10. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
