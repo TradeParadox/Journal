@@ -5,7 +5,7 @@ function asks your Discord bot which roles they have in your server. If they hol
 lessons stored in the `member_content` table become readable for them (the database itself enforces this).
 
 ## 1. Discord application
-1. discord.com/developers/applications > New Application (name it "Sreejith Trade Paradox").
+1. discord.com/developers/applications > New Application (name it "Sreejith Trades").
 2. OAuth2 > copy the **Client ID** and **Client Secret**.
 3. OAuth2 > Redirects > add: `https://iefeuxfbzfbdsskksuuk.supabase.co/auth/v1/callback`
 4. Bot tab > Reset Token > copy the **Bot token** (keep it secret, never put it in the website files).
