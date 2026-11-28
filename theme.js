@@ -3,11 +3,11 @@
   var h=document.documentElement;
   function g(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-  var q=(location.search.match(/skin=(gold|aurora|emerald)/)||[])[1],sk=q||g('tpd-skin')||'gold';
-  if(!/^(gold|aurora|emerald)$/.test(sk))sk='gold';if(q)s('tpd-skin',q);
+  var q=(location.search.match(/skin=(gold|aurora|emerald|plum)/)||[])[1],sk=q||g('tpd-skin')||'gold';
+  if(!/^(gold|aurora|emerald|plum)$/.test(sk))sk='gold';if(q)s('tpd-skin',q);
   var th=g('tpd-theme');if(th!=='light'&&th!=='dark')th=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches&&!h.hasAttribute('data-default-dark'))?'light':'dark';
   h.setAttribute('data-skin',sk);h.setAttribute('data-theme',th);
-  var NAMES={gold:'Classic Gold',aurora:'Forest Aurora',emerald:'Emerald Ledger'};
+  var NAMES={gold:'Classic Gold',aurora:'Forest Aurora',emerald:'Emerald Ledger',plum:'Plum and Rose'};
   function logos(k){var suf=k==='gold'?'':'-'+k;document.querySelectorAll('img[src*="logo-mark"],img[src*="favicon"],link[rel~="icon"][type="image/svg+xml"]').forEach(function(e){var a=e.tagName==='LINK'?'href':'src';e.setAttribute(a,e.getAttribute(a).replace(/(logo-mark|favicon)(-\w+)?\.svg/,'$1'+suf+'.svg'))})}
   var T=window.TPD_THEME={names:NAMES,
     skin:function(){return h.getAttribute('data-skin')},
