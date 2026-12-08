@@ -1,4 +1,4 @@
-# Sreejith Trade Paradox
+# SJ Trades
 
 A trading journal with login. Static site (no build step), Supabase for accounts and data, Vercel for hosting.
 

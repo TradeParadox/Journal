@@ -47,3 +47,11 @@
 /* journal tokens */
 :root.jr[data-skin="plum"][data-theme="dark"]{--bg:#150a17;--surface:#1d0f20;--surface-2:#271430;--ink:#f4e6e1;--ink-2:#d9c2bf;--ink-3:#a58a93;--line:#3a2340;--line-2:#2c1a33;--accent:#e3b4a0;--accent-ink:#1d0f20;--accent-text:#f0c9b8;--accent-soft:#33203a;--hero-1:#150a17;--hero-2:#4a1f4d}
 :root.jr[data-skin="plum"][data-theme="light"]{--bg:#f8f0ee;--surface:#fff;--surface-2:#fbf5f3;--ink:#2a1230;--ink-2:#4a2d4f;--ink-3:#7a6270;--line:#e6d4d4;--line-2:#f0e4e2;--accent:#c98a74;--accent-ink:#2a1230;--accent-text:#8a4a3a;--accent-soft:#f3e2dd;--hero-1:#150a17;--hero-2:#4a1f4d}
+
+:root[data-skin="ivory"]{--serif:"Playfair Display","GFS Baskerville",Georgia,serif}
+:root[data-skin="ivory"][data-theme="dark"]{--paper:#170c1e;--white:#20112a;--ink:#f5efe6;--ink2:#e6dcec;--slate:#b3a5bd;--line:#3a2748;--a1:#c3a2d0;--a2:#e8d6ef;--solidbg:linear-gradient(100deg,#c3a2d0,#f5efe6);--solidfg:#20112a;--actbg:#2c1838;--glass:rgba(32,17,42,.7)}
+:root[data-skin="ivory"][data-theme="light"]{--paper:#f5efe6;--white:#fffdf9;--ink:#2a1233;--ink2:#4a2d5a;--slate:#6e6277;--line:#e0d6c8;--a1:#5e2f6e;--a2:#3a1d45;--solidbg:#2a1233;--solidfg:#f5efe6;--actbg:#ece3ef;--glass:rgba(245,239,230,.86)}
+:root[data-skin="ivory"][data-theme="dark"] body{background:radial-gradient(900px 600px at 78% 30%,#3d2152,#20112a 60%,#170c1e) fixed}
+:root.jr[data-skin="ivory"][data-theme="dark"]{--bg:#170c1e;--surface:#20112a;--surface-2:#2a1738;--ink:#f5efe6;--ink-2:#d8cde0;--ink-3:#a595b3;--line:#3a2748;--line-2:#2d1c3a;--accent:#c3a2d0;--accent-ink:#20112a;--accent-text:#e8d6ef;--accent-soft:#33203f;--hero-1:#170c1e;--hero-2:#3d2152}
+:root.jr[data-skin="ivory"][data-theme="light"]{--bg:#f5efe6;--surface:#fffdf9;--surface-2:#faf5ed;--ink:#2a1233;--ink-2:#4a2d5a;--ink-3:#6e6277;--line:#e0d6c8;--line-2:#ece4d8;--accent:#5e2f6e;--accent-ink:#fffdf9;--accent-text:#3a1d45;--accent-soft:#ece3ef;--hero-1:#2a1233;--hero-2:#4a2d5a}
+.skm button:nth-child(5) i{background:linear-gradient(135deg,#f5efe6 50%,#5e2f6e 50%);box-shadow:inset 0 0 0 1px rgba(94,47,110,.4)}
