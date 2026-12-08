@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-skin="plum" data-default-dark>
+<html lang="en" data-theme="dark" data-skin="ivory">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,9 +14,7 @@
 <style>
 *{box-sizing:border-box}
 :root{--disp:"Hanken Grotesk","Inter","Helvetica Neue",Arial,sans-serif;--serif:"Cormorant Garamond","Crimson Text",Georgia,serif}
-:root[data-skin="aurora"]{--serif:"Fraunces","Cormorant Garamond","Crimson Text",Georgia,serif}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--disp);font-size:17px;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
-:root[data-skin="emerald"][data-theme="dark"] body{background:radial-gradient(1000px 640px at 72% 8%,rgba(24,92,64,.5),transparent 62%) fixed,var(--paper)}
 a{color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 40px;border-bottom:1px solid var(--line)}
 .brand{display:flex;gap:12px;align-items:center;text-decoration:none;font-family:var(--serif);font-weight:500;font-size:23px}
@@ -32,16 +30,13 @@ h1 i{color:var(--a1);font-weight:400}
 .btn{display:inline-flex;align-items:center;gap:12px;padding:17px 32px;border:1px solid var(--a1);background:transparent;color:var(--ink);font:600 14px var(--disp);letter-spacing:.05em;cursor:pointer;text-decoration:none}
 .btn.solid{background:var(--solidbg);color:var(--solidfg);border-color:var(--solidbg)}
 .btn:hover{opacity:.88}
-:root[data-skin="aurora"] .btn{border-radius:99px}
 .btn svg{width:20px;height:20px;flex:none}
 .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px}
 .note{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--slate);font-size:15px;max-width:60ch}
 .card{border:1px solid var(--line);background:var(--glass);padding:26px 28px;margin-top:26px;max-width:640px}
-:root[data-skin="aurora"] .card{border-radius:22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .card h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 8px;line-height:1.1}
 .card p{margin:0;color:var(--slate);font-size:16px}
 .chip{display:inline-block;padding:6px 14px;border:1px solid var(--a1);color:var(--a1);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-:root[data-skin="aurora"] .chip{border-radius:99px}
 .list{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .item:hover h3{color:var(--a1)}

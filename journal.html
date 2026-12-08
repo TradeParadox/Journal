@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="jr" lang="en">
+<html class="jr" lang="en" data-skin="ivory">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1184,7 +1184,6 @@ function vAcc(post){
     $('#a-cur').value=S.cur;
     $('#a-cur').addEventListener('change',function(e){S.cur=e.target.value;lsSet('tpd-cur',S.cur);render()});
     $('#a-theme').addEventListener('click',toggleTheme);
-    $('#a-skin').value=TPD_THEME.skin();$('#a-skin').addEventListener('change',function(e){TPD_THEME.setSkin(e.target.value)});
     $('#a-export').addEventListener('click',exportCsv);
     $('#a-out').addEventListener('click',function(){sb.auth.signOut()});
     $('#a-pwf').addEventListener('submit',async function(e){
@@ -1197,7 +1196,7 @@ function vAcc(post){
   });
   return '<div class="acc">'+
     '<section class="card"><div class="ch"><h2>Profile</h2></div><div class="dl"><div><span>Signed in as</span><b>'+esc(email)+'</b></div><div><span>Trades saved</span><b>'+S.trades.filter(function(t){return !t.ex}).length+'</b></div></div></section>'+
-    '<section class="card"><div class="ch"><h2>Preferences</h2></div><div class="fg"><div class="f"><label for="a-cur">Currency symbol</label><select class="field-in" id="a-cur"><option>₹</option><option>$</option><option>€</option><option>£</option></select></div><div class="f"><label for="a-theme">Theme</label><button class="btn" id="a-theme" type="button">Switch light / dark</button></div><div class="f"><label for="a-skin">Style</label><select class="field-in" id="a-skin"><option value="gold">Classic Gold</option><option value="aurora">Forest Aurora</option><option value="emerald">Emerald Ledger</option><option value="plum">Plum and Rose</option></select></div></div></section>'+
+    '<section class="card"><div class="ch"><h2>Preferences</h2></div><div class="fg"><div class="f"><label for="a-cur">Currency symbol</label><select class="field-in" id="a-cur"><option>₹</option><option>$</option><option>€</option><option>£</option></select></div><div class="f"><label for="a-theme">Theme</label><button class="btn" id="a-theme" type="button">Switch light / dark</button></div></div></section>'+
     '<section class="card"><div class="ch"><h2>Your data</h2></div><p class="muted" style="margin-bottom:10px">Your trades are stored in your account and visible only to you.</p><button class="btn" id="a-export" type="button">Export trades as CSV</button></section>'+
     '<section class="card"><div class="ch"><h2>Password</h2></div><form id="a-pwf" class="f" style="gap:10px"><label for="a-npw">New password</label><input class="field-in" id="a-npw" type="password" autocomplete="new-password"><button class="btn" type="submit">Update password</button><div class="au-msg" id="a-pm" role="alert"></div></form></section>'+
     '<button class="btn danger" id="a-out" type="button">Sign out</button></div>';
