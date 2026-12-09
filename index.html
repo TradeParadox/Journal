@@ -2,8 +2,9 @@
 <html lang="en" data-theme="light" data-skin="ivory">
 <head>
 <meta charset="utf-8">
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pre')}catch(e){}</script>
 <script>try{var t=localStorage.getItem('tpd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<meta name="site-version" content="v20-2026-12-09">
+<meta name="site-version" content="v21-2026-12-09">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SJ Trades | Trading mentorship</title>
 <meta name="description" content="Trading mentorship in risk, patience and process for Indian stocks, crypto and forex, by Sreejith.">
@@ -428,6 +429,19 @@ footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{j
 @media(max-width:700px){.lm{right:-30vw;width:130vw;opacity:.12}}
 @media(prefers-reduced-motion:reduce){.lm .dr{stroke-dashoffset:0}}
 .hero h1 .l{padding-bottom:.22em;margin-bottom:-.15em}
+/* intro unveil */
+#intro{position:fixed;inset:0;z-index:200;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--a1);clip-path:inset(0 0 0 0);transition:clip-path 1.05s cubic-bezier(.76,0,.24,1);animation:introfail 0s 7s forwards}
+#intro.go{clip-path:inset(0 0 100% 0)}
+#intro.gone{display:none}
+#intro .isv{width:min(62vmin,460px);height:min(62vmin,460px);overflow:visible;transition:opacity .5s,transform 1s}
+#intro.go .isv{opacity:0;transform:translateY(-30px) scale(.94)}
+#intro .dr{stroke-dasharray:1;stroke-dashoffset:1}
+#intro .lf path{fill:currentColor;fill-opacity:.7;stroke:var(--paper);stroke-width:4;stroke-linejoin:round}
+#intro .itx{font-family:var(--disp);font-weight:600;font-size:13px;letter-spacing:.5em;text-indent:.5em;color:var(--ink2);opacity:0;transition:opacity .8s .9s}
+#intro.show .itx{opacity:1}
+@keyframes introfail{to{visibility:hidden}}
+html.pre .hero *,html.pre .hdr{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
@@ -476,6 +490,25 @@ document.addEventListener('DOMContentLoaded',logos);})();
     </g>
   </g>
 </svg></div>
+<div id="intro" aria-hidden="true"><svg viewBox="40 30 400 400" class="isv" preserveAspectRatio="xMidYMid meet">
+  <g id="inAll" transform="translate(240,230)">
+    <g id="inDam" transform="rotate(-18) scale(1.25)" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path class="dr" pathLength="1" d="M-74 -36C-34 -14 -14 -8 0 -8C14 -8 34 -14 74 -36L74 36C34 14 14 8 0 8C-14 8 -34 14 -74 36Z"/>
+      <ellipse class="dr" pathLength="1" cx="-74" cy="0" rx="12" ry="36"/><ellipse class="dr" pathLength="1" cx="74" cy="0" rx="12" ry="36"/>
+      <ellipse class="dr" pathLength="1" cx="-74" cy="0" rx="5" ry="13" stroke-width="2"/><ellipse class="dr" pathLength="1" cx="74" cy="0" rx="5" ry="13" stroke-width="2"/>
+      <path class="dr" pathLength="1" stroke-width="2" d="M-66 -28L-12 4M-66 28L-12 -4M66 -28L12 4M66 28L12 -4"/>
+      <rect x="-11" y="-15" width="22" height="30" rx="5"/>
+      <path id="inCord" class="dr" pathLength="1" d="M-2 -15C-8 -58 40 -74 70 -58"/><circle cx="76" cy="-55" r="8" fill="currentColor"/><circle cx="62" cy="-63" r="4" fill="currentColor"/>
+      <path class="dr" pathLength="1" d="M2 15C8 58 -40 74 -70 58"/><circle cx="-76" cy="55" r="8" fill="currentColor"/><circle cx="-62" cy="63" r="4" fill="currentColor"/>
+      <circle id="inBead" r="6" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="inLeaf" transform="translate(0,5) scale(1.3)">
+      <g class="lf" data-a="-64" transform="rotate(-64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
+      <g class="lf" data-a="64" transform="rotate(64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
+      <g class="lf" data-a="0" transform="scale(1)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
+    </g>
+  </g>
+</svg><div class="itx">SJ TRADES</div></div>
 <main id="top">
 
 <section class="hero">
@@ -627,7 +660,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
   <div class="wrap">
     <img src="logo-mark.svg" alt="SJ Trades">
     <div class="sl" data-sicons></div>
-    <p>Site version 20. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 21. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
@@ -832,6 +865,21 @@ function upd(){tk=false;var m=document.documentElement.scrollHeight-innerHeight,
   var pt=cord.getPointAtLength(L*p);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd()})();
+(function(){var el=document.getElementById('intro'),root=document.documentElement;if(!el)return;
+function end(){root.classList.remove('pre')}
+if(!root.classList.contains('pre')){el.classList.add('gone');return}
+var dr=el.querySelectorAll('.dr'),lf=el.querySelectorAll('.lf'),all=document.getElementById('inAll'),bead=document.getElementById('inBead'),cord=document.getElementById('inCord'),L=cord.getTotalLength(),T0=null,done=false;
+function cl(x){return x<0?0:x>1?1:x}function ez(x){return x*x*(3-2*x)}
+function leave(){if(done)return;done=true;el.classList.add('go');setTimeout(end,350);setTimeout(function(){el.classList.add('gone')},1250)}
+el.addEventListener('click',leave);addEventListener('keydown',leave);
+function frame(t){if(done)return;if(T0===null){T0=t;el.classList.add('show')}var s=(t-T0)/1000,
+ d=ez(cl(s/1.7)),o=ez(cl((s-.15)/1.3)),b=ez(cl((s-.3)/1.6));
+ dr.forEach(function(e){e.style.strokeDashoffset=1-d});
+ lf.forEach(function(g,i){var a=+g.getAttribute('data-a');if(i<2)g.setAttribute('transform','rotate('+(a*(.1+.9*o))+') scale('+(.8*(.4+.6*o))+')');else g.setAttribute('transform','scale('+(.3+.7*o)+')')});
+ all.setAttribute('transform','translate(240,230) rotate('+(-26+16*ez(cl(s/2.2)))+')');
+ var pt=cord.getPointAtLength(L*b);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y);
+ if(s>2.6)leave();else requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();
 </script>
 </body>
 </html>
