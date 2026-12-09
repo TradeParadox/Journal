@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('tpd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<meta name="site-version" content="v18-2026-12-09">
+<meta name="site-version" content="v19-2026-12-09">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SJ Trades | Trading mentorship</title>
 <meta name="description" content="Trading mentorship in risk, patience and process for Indian stocks, crypto and forex, by Sreejith.">
@@ -418,6 +418,15 @@ footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{j
 .edu .ecard p{margin:0;color:var(--slate);font-size:15px;line-height:1.55}
 @media(max-width:980px){.edu .egrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.edu .egrid{grid-template-columns:1fr}}
+/* scroll-animated logo */
+.lm{position:fixed;z-index:-1;right:-6vw;top:50%;width:min(64vw,760px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;color:var(--a1);opacity:.16}
+:root[data-theme="dark"] .lm{opacity:.22}
+.lm svg{width:100%;height:100%;overflow:visible}
+.lm .dr{stroke-dasharray:1;stroke-dashoffset:1}
+.lm .lf path{fill:currentColor;fill-opacity:.55;stroke:var(--paper);stroke-width:4;stroke-linejoin:round}
+.hdr::before{content:"";position:absolute;z-index:2;left:calc(var(--p,0)*100% - 5px);bottom:-6px;width:10px;height:10px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 4px rgba(var(--dust),.2)}
+@media(max-width:700px){.lm{right:-30vw;width:130vw;opacity:.12}}
+@media(prefers-reduced-motion:reduce){.lm .dr{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -447,6 +456,25 @@ document.addEventListener('DOMContentLoaded',logos);})();
   <a href="#method">Method</a><a href="#education">Education</a><a href="#mentorship">Mentorship</a><a href="#about">About</a><a href="#contact" data-comm>Free community</a><a href="members.html" data-go>Member login</a>
 </nav>
 
+<div class="lm" id="lm" aria-hidden="true"><svg viewBox="40 30 400 400" preserveAspectRatio="xMidYMid meet">
+  <g id="lmAll" transform="translate(240,230)">
+    <g id="lmDam" transform="rotate(-18) scale(1.25)" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path class="dr" pathLength="1" d="M-74 -36C-34 -14 -14 -8 0 -8C14 -8 34 -14 74 -36L74 36C34 14 14 8 0 8C-14 8 -34 14 -74 36Z"/>
+      <ellipse class="dr" pathLength="1" cx="-74" cy="0" rx="12" ry="36"/><ellipse class="dr" pathLength="1" cx="74" cy="0" rx="12" ry="36"/>
+      <ellipse class="dr" pathLength="1" cx="-74" cy="0" rx="5" ry="13" stroke-width="2"/><ellipse class="dr" pathLength="1" cx="74" cy="0" rx="5" ry="13" stroke-width="2"/>
+      <path class="dr" pathLength="1" stroke-width="2" d="M-66 -28L-12 4M-66 28L-12 -4M66 -28L12 4M66 28L12 -4"/>
+      <rect x="-11" y="-15" width="22" height="30" rx="5"/>
+      <path id="lmCord" class="dr" pathLength="1" d="M-2 -15C-8 -58 40 -74 70 -58"/><circle cx="76" cy="-55" r="8" fill="currentColor"/><circle cx="62" cy="-63" r="4" fill="currentColor"/>
+      <path class="dr" pathLength="1" d="M2 15C8 58 -40 74 -70 58"/><circle cx="-76" cy="55" r="8" fill="currentColor"/><circle cx="-62" cy="63" r="4" fill="currentColor"/>
+      <circle id="lmBead" r="6" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="lmLeaf" transform="translate(0,5) scale(1.3)">
+      <g class="lf" data-a="-64" transform="rotate(-64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
+      <g class="lf" data-a="64" transform="rotate(64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
+      <g class="lf" data-a="0" transform="scale(1)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
+    </g>
+  </g>
+</svg></div>
 <main id="top">
 
 <section class="hero">
@@ -599,7 +627,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
   <div class="wrap">
     <img src="logo-mark.svg" alt="SJ Trades">
     <div class="sl" data-sicons></div>
-    <p>Site version 18. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 19. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
@@ -794,6 +822,16 @@ document.querySelectorAll('[data-sicons]').forEach(function(box){var n=0;['x','i
 })();
 })();
 (function(){var S=window.SOCIAL||{};if(!S.discord)return;document.querySelectorAll('[data-comm]').forEach(function(a){a.setAttribute('href',S.discord);a.setAttribute('target','_blank');a.setAttribute('rel','noopener')})})();
+(function(){var lm=document.getElementById('lm');if(!lm)return;var dr=lm.querySelectorAll('.dr'),lf=lm.querySelectorAll('.lf'),all=document.getElementById('lmAll'),bead=document.getElementById('lmBead'),cord=document.getElementById('lmCord'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tk=false,L=cord.getTotalLength();
+function cl(x){return x<0?0:x>1?1:x}
+function ease(x){return x*x*(3-2*x)}
+function upd(){tk=false;var m=document.documentElement.scrollHeight-innerHeight,p=m>0?cl(scrollY/m):0;
+  var draw=reduce?1:ease(cl((p+.04)/.55));dr.forEach(function(e){e.style.strokeDashoffset=1-draw});
+  var open=reduce?1:ease(cl(p/.32));lf.forEach(function(g,i){var a=+g.getAttribute('data-a'),k=i<2?.8:1;if(i<2)g.setAttribute('transform','rotate('+(a*(.3+.7*open))+') scale('+(k*(.7+.3*open))+')');else g.setAttribute('transform','scale('+(.78+.22*open)+')')});
+  var t=reduce?0:p;all.setAttribute('transform','translate(240,'+(230+(.5-p)*60)+') rotate('+(-10+p*34)+')');
+  var pt=cord.getPointAtLength(L*p);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y)}
+function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd()})();
 </script>
 </body>
 </html>
