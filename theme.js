@@ -1,4 +1,4 @@
-/* Shared look for members.html and journal.html: dark/light + the three styles. Same storage keys as the home page. */
+/* Shared look for members.html: dark/light + the three styles. Same storage keys as the home page. */
 (function(){
   var h=document.documentElement;
   function g(k){try{return localStorage.getItem(k)}catch(e){return null}}

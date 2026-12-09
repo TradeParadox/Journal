@@ -8,7 +8,7 @@ Target address: `https://sreejithtradeparadox.vercel.app`
 ## Files
 
 - `index.html` the app (login, dashboard, journal, calendar, analytics, backtest, account)
-- `backtest.js` the backtest engine and CSV reader
+- The journal and backtester were taken off the site for now. The full code is kept on the `journal-wip` branch.
 - `api/candles.js` a Vercel function that fetches Yahoo Finance prices (Vercel picks it up automatically)
 - `package.json` tells Vercel to use Node 18 or newer
 - `config.js` your Supabase URL and key
