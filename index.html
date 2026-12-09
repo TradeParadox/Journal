@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pre')}catch(e){}</script>
 <script>try{var t=localStorage.getItem('tpd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<meta name="site-version" content="v22-2026-12-09">
+<meta name="site-version" content="v23-2026-12-09">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SJ Trades | Trading mentorship</title>
 <meta name="description" content="Trading mentorship in risk, patience and process for Indian stocks, crypto and forex, by Sreejith.">
@@ -405,12 +405,7 @@ footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{j
 :root[data-skin="ivory"] .archw .dot{opacity:0;animation:archdot .5s 4.9s forwards}
 @media(max-width:1000px){:root[data-skin="ivory"] .archw{display:none}}
 @media(prefers-reduced-motion:reduce){:root[data-skin="ivory"] .archw .ln{animation:none;stroke-dashoffset:0}:root[data-skin="ivory"] .archw .dot{animation:none;opacity:1}}
-@media(min-width:1001px){:root[data-skin="ivory"] .hero .hc{max-width:min(58vw,820px);margin-left:max(5vw,calc((100vw - 1240px)/2));margin-right:auto;text-align:left;align-items:flex-start}
-:root[data-skin="ivory"] .hero .hc .eye{justify-content:flex-start}:root[data-skin="ivory"] .hero .hc .eye::before{display:none}
-:root[data-skin="ivory"] .hero .hc .lead{margin-left:0;margin-right:0}
-:root[data-skin="ivory"] .hero .hc .cta,:root[data-skin="ivory"] .hero .hc .badges{justify-content:flex-start}
-:root[data-skin="ivory"] .hero h1{font-size:clamp(52px,6.8vw,108px)}}
-@media(min-width:1001px){:root[data-skin="ivory"] .hero h1,:root[data-skin="ivory"] .hero h1 .l{text-align:left}:root[data-skin="ivory"] .hero h1 .l span{margin-left:0}}
+:root[data-skin="ivory"] .hero h1{font-size:clamp(52px,6.8vw,108px)}
 .edu .egrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
 .edu .ecard{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:var(--white);transition:transform .25s,border-color .25s}
 .edu .ecard:hover{transform:translateY(-4px);border-color:var(--a1)}
@@ -420,13 +415,13 @@ footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{j
 @media(max-width:980px){.edu .egrid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.edu .egrid{grid-template-columns:1fr}}
 /* scroll-animated logo */
-.lm{position:fixed;z-index:-1;right:-6vw;top:50%;width:min(64vw,760px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;color:var(--a1);opacity:.16}
+.lm{position:fixed;z-index:-1;left:50%;top:50%;width:min(78vw,820px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;color:var(--a1);opacity:.16}
 :root[data-theme="dark"] .lm{opacity:.22}
 .lm svg{width:100%;height:100%;overflow:visible}
 .lm .dr{stroke-dasharray:1;stroke-dashoffset:1}
 .lm .lf path{fill:currentColor;fill-opacity:.55;stroke:var(--paper);stroke-width:4;stroke-linejoin:round}
 .hdr::before{content:"";position:absolute;z-index:2;left:calc(var(--p,0)*100% - 5px);bottom:-6px;width:10px;height:10px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 4px rgba(var(--dust),.2)}
-@media(max-width:700px){.lm{right:-30vw;width:130vw;opacity:.12}}
+@media(max-width:700px){.lm{width:130vw;opacity:.12}}
 @media(prefers-reduced-motion:reduce){.lm .dr{stroke-dashoffset:0}}
 .hero h1 .l{padding-bottom:.22em;margin-bottom:-.15em}
 /* intro unveil */
@@ -530,7 +525,6 @@ document.addEventListener('DOMContentLoaded',logos);})();
     <svg class="bz b3" viewBox="-500 -500 1000 1000"><circle r="330" pathLength="1" class="dr"/><circle r="333" opacity=".4"/><path class="nd" d="M0 -346l6 8-6 8-6-8zM0 346l6-8-6-8-6 8zM-346 0l8-6 8 6-8 6zM346 0l-8-6-8 6 8 6z"/></svg>
   </div>
   <div class="wrap hc">
-    <p class="eye">SJ Trades</p>
     <h1><span class="l"><span>Trade the</span></span><span class="l wl"><span class="gw" id="word">method.</span></span><span class="l"><span>Own the edge.</span></span></h1>
     <p class="lead">Trading mentorship in risk, patience and process, with free tools to size every trade. Everything a serious trader needs to stay consistent.</p>
     <div class="cta">
@@ -671,7 +665,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
   <div class="wrap">
     <img src="logo-mark.svg" alt="SJ Trades">
     <div class="sl" data-sicons></div>
-    <p>Site version 22. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 23. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
@@ -870,10 +864,10 @@ document.querySelectorAll('[data-sicons]').forEach(function(box){var n=0;['x','i
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){return x*x*(3-2*x)}
 function upd(){tk=false;var m=document.documentElement.scrollHeight-innerHeight,p=m>0?cl(scrollY/m):0;
-  var draw=reduce?1:ease(cl((p+.04)/.55));dr.forEach(function(e){e.style.strokeDashoffset=1-draw});
-  var open=reduce?1:ease(cl(p/.32));lf.forEach(function(g,i){var a=+g.getAttribute('data-a'),k=i<2?.8:1;if(i<2)g.setAttribute('transform','rotate('+(a*(.3+.7*open))+') scale('+(k*(.7+.3*open))+')');else g.setAttribute('transform','scale('+(.78+.22*open)+')')});
+  var draw=reduce?1:ease(cl((p-.04)/.5));dr.forEach(function(e){e.style.strokeDashoffset=1-draw});
+  var open=reduce?1:.82+.18*ease(cl(p/.3));lf.forEach(function(g,i){var a=+g.getAttribute('data-a'),k=i<2?.8:1;if(i<2)g.setAttribute('transform','rotate('+(a*(.3+.7*open))+') scale('+(k*(.7+.3*open))+')');else g.setAttribute('transform','scale('+(.78+.22*open)+')')});
   var t=reduce?0:p;all.setAttribute('transform','translate(240,'+(230+(.5-p)*60)+') rotate('+(-10+p*34)+')');
-  var pt=cord.getPointAtLength(L*p);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y)}
+  var bp=cl((p-.04)/.5),pt=cord.getPointAtLength(L*bp);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y);bead.style.opacity=reduce?1:cl(bp*8)}
 function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd()})();
 (function(){var el=document.getElementById('intro'),root=document.documentElement;if(!el)return;
