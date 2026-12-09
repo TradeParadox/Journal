@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pre')}catch(e){}</script>
 <script>try{var t=localStorage.getItem('tpd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<meta name="site-version" content="v21-2026-12-09">
+<meta name="site-version" content="v22-2026-12-09">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SJ Trades | Trading mentorship</title>
 <meta name="description" content="Trading mentorship in risk, patience and process for Indian stocks, crypto and forex, by Sreejith.">
@@ -442,6 +442,17 @@ footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{j
 @keyframes introfail{to{visibility:hidden}}
 html.pre .hero *,html.pre .hdr{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
+/* section unveil on scroll */
+html.uvj main section:not(.hero).uv{position:relative;clip-path:inset(0 0 100% 0);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1)}
+html.uvj main section.uv.uvon{clip-path:inset(0 0 0 0)}
+html.uvj main section.uv>.wrap>*{opacity:0;transform:translateY(38px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*110ms + .3s)}
+html.uvj main section.uv.uvon>.wrap>*{opacity:1;transform:none}
+.uvl{position:absolute;z-index:3;left:5vw;right:5vw;top:0;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--a1) 12%,var(--a1) 88%,transparent);transform:scaleX(0);transform-origin:left;opacity:.55;transition:transform 1.3s cubic-bezier(.76,0,.24,1)}
+.uvl::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--a1)}
+.uvon .uvl{transform:scaleX(1)}
+.lm.pulse svg{animation:lmp .9s ease}
+@keyframes lmp{50%{transform:scale(1.05) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){html.uvj main section.uv{clip-path:none!important}html.uvj main section.uv>.wrap>*{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -660,7 +671,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
   <div class="wrap">
     <img src="logo-mark.svg" alt="SJ Trades">
     <div class="sl" data-sicons></div>
-    <p>Site version 21. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 22. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
@@ -880,6 +891,13 @@ function frame(t){if(done)return;if(T0===null){T0=t;el.classList.add('show')}var
  var pt=cord.getPointAtLength(L*b);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y);
  if(s>2.6)leave();else requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
+(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var secs=[].slice.call(document.querySelectorAll('main section:not(.hero)')),lm=document.getElementById('lm'),root=document.documentElement;if(!secs.length)return;
+secs.forEach(function(sc){sc.classList.add('uv');var l=document.createElement('i');l.className='uvl';l.setAttribute('aria-hidden','true');sc.insertBefore(l,sc.firstChild);var w=sc.querySelector(':scope>.wrap');if(w)[].slice.call(w.children).forEach(function(c,i){c.style.setProperty('--k',i)})});
+root.classList.add('uvj');
+function fin(sc){sc.classList.remove('uv','uvon')}
+var o=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;var sc=e.target;o.unobserve(sc);sc.classList.add('uvon');if(lm){lm.classList.remove('pulse');void lm.offsetWidth;lm.classList.add('pulse')}setTimeout(function(){fin(sc)},3400)})},{rootMargin:'0px 0px -14% 0px'});
+secs.forEach(function(sc){o.observe(sc)});
+setTimeout(function(){secs.forEach(function(sc){if(sc.classList.contains('uv')&&!sc.classList.contains('uvon')&&sc.getBoundingClientRect().top<innerHeight){sc.classList.add('uvon');setTimeout(function(){fin(sc)},3400)}})},6000)})();
 </script>
 </body>
 </html>
