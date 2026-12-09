@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>try{var t=localStorage.getItem('tpd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<meta name="site-version" content="v17-2026-12-09">
+<meta name="site-version" content="v18-2026-12-09">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SJ Trades | Trading mentorship</title>
 <meta name="description" content="Trading mentorship in risk, patience and process for Indian stocks, crypto and forex, by Sreejith.">
@@ -410,6 +410,14 @@ footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{j
 :root[data-skin="ivory"] .hero .hc .cta,:root[data-skin="ivory"] .hero .hc .badges{justify-content:flex-start}
 :root[data-skin="ivory"] .hero h1{font-size:clamp(52px,6.8vw,108px)}}
 @media(min-width:1001px){:root[data-skin="ivory"] .hero h1,:root[data-skin="ivory"] .hero h1 .l{text-align:left}:root[data-skin="ivory"] .hero h1 .l span{margin-left:0}}
+.edu .egrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.edu .ecard{border:1px solid var(--line);border-radius:18px;padding:26px 22px;background:var(--white);transition:transform .25s,border-color .25s}
+.edu .ecard:hover{transform:translateY(-4px);border-color:var(--a1)}
+.edu .ecard b{font-family:var(--disp);font-size:13px;letter-spacing:.14em;color:var(--a1)}
+.edu .ecard h3{margin:14px 0 8px;font-size:21px}
+.edu .ecard p{margin:0;color:var(--slate);font-size:15px;line-height:1.55}
+@media(max-width:980px){.edu .egrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.edu .egrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -426,16 +434,17 @@ document.addEventListener('DOMContentLoaded',logos);})();
 <header class="hdr" id="topbar">
   <a class="brand" href="#top" aria-label="SJ Trades, home"><span class="mk"><img src="favicon.svg" alt=""></span><span class="bn">SJ Trades</span></a>
   <nav id="railnav" aria-label="Sections">
-    <a href="#method">Method</a><a href="#about">About</a><a href="#mentorship">Mentorship</a><a href="#sizing">Risk lab</a><a href="#contact">Contact</a><a href="members.html" data-go>Members</a>
+    <a href="#method">Method</a><a href="#education">Education</a><a href="#mentorship">Mentorship</a><a href="#about">About</a>
   </nav>
   <div class="tr">
     <button class="tg" id="theme" aria-label="Switch between dark and light look"><svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg><svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
-    <a class="btn solid sm mag" href="#mentorship"><span>Join mentorship</span></a>
+    <a class="btn line sm mag" href="#contact" data-comm><span>Free community</span></a>
+    <a class="btn solid sm mag" href="members.html" data-go><span>Member login</span></a>
     <button class="burger" id="mbtn" aria-expanded="false" aria-controls="mmenu">Menu</button>
   </div>
 </header>
 <nav class="mmenu" id="mmenu" aria-label="Sections">
-  <a href="#method">Method</a><a href="#about">About</a><a href="#mentorship">Mentorship</a><a href="#sizing">Risk lab</a><a href="#contact">Contact</a><a href="members.html" data-go>Members</a>
+  <a href="#method">Method</a><a href="#education">Education</a><a href="#mentorship">Mentorship</a><a href="#about">About</a><a href="#contact" data-comm>Free community</a><a href="members.html" data-go>Member login</a>
 </nav>
 
 <main id="top">
@@ -491,14 +500,15 @@ document.addEventListener('DOMContentLoaded',logos);})();
   </div>
 </section>
 
-<section class="sec about" id="about">
-  <div class="wrap ab">
-    <div class="ph"><img src="logo-mark.svg" alt="SJ Trades logo"></div>
-    <div>
-      <h2>I teach the part charts don't show.</h2>
-      <p>SJ Trades started from one observation: the traders who last aren't the ones with the best entries. They're the ones with a plan for being wrong.</p>
-      <p>That plan is what I teach. How to size a position, where the stop goes, what to write in a journal, and how to review a bad week without blaming yourself or the market. Sessions cover Indian stocks and indices, crypto and forex, using real charts and the journal on this site.</p>
-      <p class="q">Protect the account first. The profits follow.</p>
+<section class="sec edu" id="education">
+  <div class="wrap">
+    <h2>Learn the process, step by step.</h2>
+    <p class="lead">The parts of trading that decide whether you last: how much to risk, where to be wrong, what to write down and how to review.</p>
+    <div class="egrid">
+      <div class="ecard"><b>01</b><h3>Position sizing</h3><p>Size every trade from your stop and your account, not from how sure you feel.</p></div>
+      <div class="ecard"><b>02</b><h3>Stops and exits</h3><p>Where the stop goes and why, decided before you enter.</p></div>
+      <div class="ecard"><b>03</b><h3>Journaling</h3><p>What to write down so your mistakes and your edge show up in the numbers.</p></div>
+      <div class="ecard"><b>04</b><h3>Weekly review</h3><p>How to review a bad week without blaming yourself or the market.</p></div>
     </div>
   </div>
 </section>
@@ -526,6 +536,18 @@ document.addEventListener('DOMContentLoaded',logos);})();
         <p class="what">Private sessions built around your capital and schedule, with your trades reviewed together and a risk framework made for you.</p>
         <a class="btn line mag" href="#contact" data-ask="One-to-one">Ask about this</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec about" id="about">
+  <div class="wrap ab">
+    <div class="ph"><img src="logo-mark.svg" alt="SJ Trades logo"></div>
+    <div>
+      <h2>I teach the part charts don't show.</h2>
+      <p>SJ Trades started from one observation: the traders who last aren't the ones with the best entries. They're the ones with a plan for being wrong.</p>
+      <p>That plan is what I teach. How to size a position, where the stop goes, what to write in a journal, and how to review a bad week without blaming yourself or the market. Sessions cover Indian stocks and indices, crypto and forex, using real charts and the journal on this site.</p>
+      <p class="q">Protect the account first. The profits follow.</p>
     </div>
   </div>
 </section>
@@ -577,7 +599,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
   <div class="wrap">
     <img src="logo-mark.svg" alt="SJ Trades">
     <div class="sl" data-sicons></div>
-    <p>Site version 17. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 18. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
@@ -771,6 +793,7 @@ document.querySelectorAll('[data-sicons]').forEach(function(box){var n=0;['x','i
   [cap,rk,en,sl].forEach(function(i){i.addEventListener('input',calc)});calc();
 })();
 })();
+(function(){var S=window.SOCIAL||{};if(!S.discord)return;document.querySelectorAll('[data-comm]').forEach(function(a){a.setAttribute('href',S.discord);a.setAttribute('target','_blank');a.setAttribute('rel','noopener')})})();
 </script>
 </body>
 </html>
