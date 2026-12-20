@@ -421,6 +421,8 @@ footer img{border-radius:0}.mem{padding-block:clamp(70px,10vw,140px)}.mem .eye{j
 .lm .dr{stroke-dasharray:1;stroke-dashoffset:1}
 .lm .lf path{fill:currentColor;fill-opacity:.55;stroke:var(--paper);stroke-width:1.8;stroke-linejoin:round}
 .hdr::before{content:"";position:absolute;z-index:2;left:calc(var(--p,0)*100% - 5px);bottom:-6px;width:10px;height:10px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 4px rgba(var(--dust),.2)}
+.lm{will-change:transform;backface-visibility:hidden}
+.about,.ct{background:var(--white);background:color-mix(in srgb,var(--white) 58%,transparent)}
 @media(max-width:700px){.lm{width:130vw;opacity:.12}}
 @media(prefers-reduced-motion:reduce){.lm .dr{stroke-dashoffset:0}}
 .hero h1 .l{padding-bottom:.22em;margin-bottom:-.15em}
@@ -489,7 +491,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
       <path class="dr" pathLength="1" d="M-4.9 15C8 58 -40 74 -70 58"/><circle cx="-76" cy="55" r="8" fill="currentColor"/><circle cx="-62" cy="63" r="4" fill="currentColor"/>
       <circle id="lmBead" r="6" fill="currentColor" stroke="none"/>
     </g>
-    <g id="lmLeaf" transform="translate(0,5) scale(1.3)">
+    <g id="lmLeaf" transform="translate(0,20) scale(1.3)">
       <g class="lf" data-a="-64" transform="rotate(-64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
       <g class="lf" data-a="64" transform="rotate(64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
       <g class="lf" data-a="0" transform="scale(1)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
@@ -508,7 +510,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
       <path class="dr" pathLength="1" d="M-4.9 15C8 58 -40 74 -70 58"/><circle cx="-76" cy="55" r="8" fill="currentColor"/><circle cx="-62" cy="63" r="4" fill="currentColor"/>
       <circle id="inBead" r="6" fill="currentColor" stroke="none"/>
     </g>
-    <g id="inLeaf" transform="translate(0,5) scale(1.3)">
+    <g id="inLeaf" transform="translate(0,20) scale(1.3)">
       <g class="lf" data-a="-64" transform="rotate(-64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
       <g class="lf" data-a="64" transform="rotate(64) scale(.8)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
       <g class="lf" data-a="0" transform="scale(1)"><path d="M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z"/></g>
@@ -665,7 +667,7 @@ document.addEventListener('DOMContentLoaded',logos);})();
   <div class="wrap">
     <img src="logo-mark.svg" alt="SJ Trades">
     <div class="sl" data-sicons></div>
-    <p>Site version 25. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
+    <p>Site version 26. Education only, not investment advice. Trading carries a risk of loss, and examples on this site use made-up prices. Past results don't promise future ones.</p>
   </div>
 </footer>
 
@@ -860,16 +862,18 @@ document.querySelectorAll('[data-sicons]').forEach(function(box){var n=0;['x','i
 })();
 })();
 (function(){var S=window.SOCIAL||{};if(!S.discord)return;document.querySelectorAll('[data-comm]').forEach(function(a){a.setAttribute('href',S.discord);a.setAttribute('target','_blank');a.setAttribute('rel','noopener')})})();
-(function(){var lm=document.getElementById('lm');if(!lm)return;var dr=lm.querySelectorAll('.dr'),lf=lm.querySelectorAll('.lf'),all=document.getElementById('lmAll'),bead=document.getElementById('lmBead'),cord=document.getElementById('lmCord'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,tk=false,L=cord.getTotalLength();
+(function(){var lm=document.getElementById('lm');if(!lm)return;var dr=lm.querySelectorAll('.dr'),lf=lm.querySelectorAll('.lf'),bead=document.getElementById('lmBead'),cord=document.getElementById('lmCord'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,L=cord.getTotalLength(),cur=0,tgt=0,run=false,lastD=-1,lastO=-1;
 function cl(x){return x<0?0:x>1?1:x}
 function ease(x){return x*x*(3-2*x)}
-function upd(){tk=false;var m=document.documentElement.scrollHeight-innerHeight,p=m>0?cl(scrollY/m):0;
-  var draw=reduce?1:ease(cl((p-.04)/.5));dr.forEach(function(e){e.style.strokeDashoffset=1-draw});
-  var open=reduce?1:.82+.18*ease(cl(p/.3));lf.forEach(function(g,i){var a=+g.getAttribute('data-a'),k=i<2?.8:1;if(i<2)g.setAttribute('transform','rotate('+(a*(.3+.7*open))+') scale('+(k*(.7+.3*open))+')');else g.setAttribute('transform','scale('+(.78+.22*open)+')')});
-  var t=reduce?0:p;all.setAttribute('transform','translate(240,'+(230+(.5-p)*60)+') rotate('+(-10+p*34)+')');
-  var bp=cl((p-.04)/.5),pt=cord.getPointAtLength(L*bp);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y);bead.style.opacity=reduce?1:cl(bp*8)}
-function rq(){if(!tk){tk=true;requestAnimationFrame(upd)}}
-addEventListener('scroll',rq,{passive:true});addEventListener('resize',rq);upd()})();
+function prog(){var m=document.documentElement.scrollHeight-innerHeight;return m>0?cl(scrollY/m):0}
+function render(p){
+  var d=reduce?1:ease(cl((p-.01)/.26)),o=reduce?1:.82+.18*ease(cl(p/.18));
+  if(Math.abs(d-lastD)>.0005){lastD=d;var v=1-d;for(var i=0;i<dr.length;i++)dr[i].style.strokeDashoffset=v;var pt=cord.getPointAtLength(L*d);bead.setAttribute('cx',pt.x);bead.setAttribute('cy',pt.y);bead.style.opacity=reduce?1:cl(d*8)}
+  if(Math.abs(o-lastO)>.0005){lastO=o;for(var j=0;j<lf.length;j++){var g=lf[j],a=+g.getAttribute('data-a'),k=j<2?.8:1;g.setAttribute('transform',j<2?'rotate('+(a*(.3+.7*o))+') scale('+(k*(.7+.3*o))+')':'scale('+(.78+.22*o)+')')}}
+  if(!reduce)lm.style.transform='translate3d(-50%,calc(-50% + '+((.5-p)*80).toFixed(1)+'px),0) rotate('+(-8+p*32).toFixed(2)+'deg)'}
+function loop(){cur+=(tgt-cur)*.14;if(Math.abs(tgt-cur)<.0004){cur=tgt;run=false}render(cur);if(run)requestAnimationFrame(loop)}
+function go(){tgt=prog();if(reduce){cur=tgt;render(cur);return}if(!run){run=true;requestAnimationFrame(loop)}}
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);tgt=cur=prog();render(cur)})();
 (function(){var el=document.getElementById('intro'),root=document.documentElement;if(!el)return;
 function end(){root.classList.remove('pre')}
 if(!root.classList.contains('pre')){el.classList.add('gone');return}
