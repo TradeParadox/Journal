@@ -1,0 +1,20 @@
+/* The questions, two for each leaf. Change the words here: [question, help, what to do if the answer is no, the reason]. */
+var LEAVES=['Setup','Stop','Size'],STEPS=[
+ ['Is this the setup you wrote down?','Compare it with your plan, line by line. Close enough is a no.','Skip this trade','If it isn\'t in your plan, you can\'t learn from the result.'],
+ ['Is price at a level you marked earlier?','A level you drew before price got there, not one you just noticed.','Wait','Set an alert at your level and step away from the chart.'],
+ ['Do you know where you are wrong?','That price is your stop. Decide it before you enter.','Skip this trade','Without a stop, you don\'t know what you are risking.'],
+ ['Is the reward worth the risk in your plan?','Measure to your objective in R. Use the minimum you wrote down.','Skip this trade','There isn\'t enough room. Another setup will come.'],
+ ['Is the size worked out from that stop?','Money at risk divided by the distance to your stop. Round down.','Work out the size first','Use the position size tool on the main site, then come back to this question.'],
+ ['Are you calm, and inside today\'s loss limit?','Be honest. Trying to win back a loss counts as a no.','Stop for today','Close the platform. The next session will still be there.']];
+Gate.start(function(){
+var q=SJ.$('ckq'),f=SJ.$('ckf'),at=0,stop=-1,esc=SJ.esc,Q=SJ.preview?'?preview':'',n=STEPS.length,per=n/LEAVES.length,P='M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z',A=[-63,0,63],TX=[[276,362],[490,272],[704,362]];
+f.innerHTML='<svg viewBox="90 20 800 540" role="img"><path class="cd2" d="M490 458C462 500 540 520 506 548"/><circle cx="506" cy="548" r="8" fill="var(--lil)"/>'+[0,2,1].map(function(i){return '<g transform="translate(490,458) rotate('+A[i]+') scale(3.72)"><g class="lfg" data-l="'+i+'"><path class="ol" d="'+P+'"/><path class="fi" d="'+P+'"/></g></g>'}).join('')+LEAVES.map(function(l,i){return '<text x="'+TX[i][0]+'" y="'+TX[i][1]+'">'+l+'</text><text class="sm" x="'+TX[i][0]+'" y="'+(TX[i][1]+30)+'"></text>'}).join('')+'</svg>';
+var sv=f.firstChild,T=SJ.all('text',sv);
+function leaves(){SJ.all('.lfg',sv).forEach(function(g){var i=+g.dataset.l,k=Math.max(0,Math.min(per,at-i*per)),bad=stop>=0&&Math.floor(stop/per)===i;g.classList.toggle('fall',bad);g.classList.toggle('full',k===per);g.style.transform=bad?'translate(0,7px) rotate('+(A[i]<0?-9:9)+'deg)':'';g.lastChild.style.transform='scale('+(k===0?.001:k===per?1:.8)+')';var t=T[i*2],s=T[i*2+1];t.classList.toggle('on2',k===per);s.classList.toggle('on2',k===per);s.textContent=bad?'Not yet':k===per?'Ready':k+' of '+per});sv.setAttribute('aria-label',at+' of '+n+' answers are yes')}
+function draw(focus){var s=STEPS[Math.min(at,n-1)],end=at===n;
+  if(stop>=0){s=STEPS[stop];q.innerHTML='<small>'+LEAVES[Math.floor(stop/per)]+' was a no</small><h2 tabindex="-1">'+esc(s[2])+'.</h2><p class="lead">'+esc(s[3])+'</p><div class="ct"><button class="b p" data-a="back">Back to the question</button><button class="b" data-a="new">Start over</button></div>'}
+  else if(end)q.innerHTML='<small>All three leaves are full</small><h2 tabindex="-1">It fits your plan.</h2><p class="lead">Place the stop with the order, then leave it alone. Write the trade down when it closes, win or lose.</p><div class="ct"><a class="b p" href="journal.html'+Q+'">Open the journal</a><button class="b" data-a="new">Start over</button></div><p class="fine-print" style="margin-top:20px">This checks your process. It can\'t tell you whether the trade will win.</p>';
+  else q.innerHTML='<small>'+LEAVES[Math.floor(at/per)]+', question '+(at+1)+' of '+n+'</small><h2 tabindex="-1">'+esc(s[0])+'</h2><p class="lead">'+esc(s[1])+'</p><div class="ct"><button class="b p" data-a="yes">Yes</button><button class="b" data-a="no">No</button>'+(at?'<button class="b" data-a="prev">Back</button>':'')+'</div>';
+  leaves();if(focus)q.querySelector('h2').focus({preventScroll:true})}
+q.onclick=function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;if(a==='yes')at++;if(a==='no')stop=at;if(a==='back')stop=-1;if(a==='prev')at--;if(a==='new'){at=0;stop=-1}draw(true)};draw();
+});

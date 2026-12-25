@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trade journal | SJ Trades</title><meta name="description" content="Write up a trade and save a report card. For SJ Trades members."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#170c1e">
+<link rel="icon" type="image/svg+xml" href="favicon-dark.svg?v=32"><link rel="icon" type="image/png" href="favicon.png?v=32"><link rel="apple-touch-icon" href="logo-icon.png?v=32">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=32">
+<script>(function(d){try{if(localStorage.getItem('sj-look')==='light')d.setAttribute('data-look','light')}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('mo')})(document.documentElement)</script>
+</head>
+<body data-page="journal" data-members><div id="hd"></div>
+<main class="mw"><div id="gate"></div><div id="in" hidden>
+<span class="nm np">Journal</span><h1 class="np"><span>Write it down</span><span class="g">while it's fresh.</span></h1><p class="lead np">Fill in one trade, and the report card builds itself as you type.</p>
+<div class="jn">
+<form class="pn np" id="jf" novalidate>
+ <div class="jp"><span id="jpt">0 of 5 parts done</span><div class="bar"><i id="jpb"></i></div></div>
+ <fieldset><legend>The trade</legend><div class="fm"><label>Market or symbol<input name="sym" maxlength="20" placeholder="EUR/USD" autocomplete="off"></label><label>Date<input name="date" type="date"></label><label>Direction<select name="side"><option>Long</option><option>Short</option></select></label><label>Timeframe<input name="tf" maxlength="12" placeholder="15m" autocomplete="off"></label></div></fieldset>
+ <fieldset><legend>The prices</legend><div class="fm"><label>Entry<input name="entry" type="number" step="any" inputmode="decimal"></label><label>Stop<input name="stop" type="number" step="any" inputmode="decimal"></label><label>Exit<input name="exit" type="number" step="any" inputmode="decimal"></label><label>Quantity<input name="qty" type="number" step="any" inputmode="decimal"></label></div></fieldset>
+ <fieldset><legend>The reason</legend><label>Your setup<input name="setup" maxlength="60" placeholder="The name you gave it in your plan" autocomplete="off"></label><label style="margin-top:16px">Why you took it, and how it went<textarea name="notes" maxlength="1200" rows="4"></textarea></label></fieldset>
+ <fieldset><legend>The review</legend><label>Main mistake, if any<input name="mistake" maxlength="60" list="mk" placeholder="None" autocomplete="off"></label><datalist id="mk"><option>None</option><option>Entered early</option><option>Moved my stop</option><option>Size too big</option><option>Not my setup</option><option>Closed too soon</option></datalist><div class="rt" role="radiogroup" aria-label="How well you followed your plan"><span>How well did you follow your plan?</span><div id="rt"></div></div></fieldset>
+ <fieldset><legend>The chart</legend><label class="b up2">Choose a chart picture<input id="pic" type="file" accept="image/*"></label><p class="fine-print" id="pics">Optional. The picture stays on this device and is not uploaded.</p></fieldset>
+</form>
+<div class="jc"><canvas id="card" width="1080" height="1350" role="img" aria-label="Your trade report card"></canvas><div class="ct np"><button class="b p" id="sv">Save to journal</button><button class="b" id="png">Download picture</button><button class="b" id="pdf">Save as PDF</button></div><p class="fine-print np" id="ms" role="status"></p></div></div>
+<section class="sec np" id="mine"><h2>Your trades</h2><p id="mt">Loading your trades.</p><div class="pn st" id="ss" hidden></div><div class="tl" id="tl"></div></section>
+<div id="pr" aria-hidden="true"></div>
+</div></main>
+<div id="ft"></div>
+<script src="settings.js?v=32"></script><script src="social.js"></script><script src="site.js?v=32"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="gate.js?v=32"></script>
+<script src="journal.js?v=32"></script></body></html>
