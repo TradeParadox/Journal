@@ -1,0 +1,15 @@
+{
+  "name": "example-reel",
+  "tag": "EXAMPLE",
+  "scenes": [
+    {"type": "hook", "kicker": "Phases of price", "lines": ["The sweep", "is the setup"], "say": "Most traders see a loss here. The sweep is the setup."},
+    {"type": "chart", "dur": 11, "title": "Consolidation, then manipulation", "data": "example-candles.csv", "build": 0.42,
+     "say": "Price consolidates, sweeps the key level with one wick, and then it expands.",
+     "levels": [{"price": "low@17", "from": 11, "to": 27, "text": "Key level", "at": 0.45}],
+     "zones": [{"from": 22, "to": 24, "low": 2659.2, "high": 2664.8, "at": 0.55}],
+     "labels": [{"i": 23, "side": "below", "text": "Manipulation", "at": 0.57, "focus": true, "span": 14}, {"i": 30, "side": "above", "text": "Expansion", "kind": "plain", "at": 0.84}]},
+    {"type": "points", "title": "Three things to wait for", "points": ["A clear range with both sides visible", "One side of the range gets taken", "A strong candle back inside"], "say": "Wait for a clear range, a sweep of one side, and a strong candle back inside."},
+    {"type": "stats", "title": "Plan it before you enter", "items": [{"label": "Risk", "value": "20 pips"}, {"label": "Target", "value": "40 pips"}, {"label": "Risk to reward", "value": "1:2"}], "say": "Know your risk and your target first."},
+    {"type": "outro", "title": "Trade. Journal. Improve.", "sub": "Trading education, no signals", "cta": "Follow SJ Trades"}
+  ]
+}

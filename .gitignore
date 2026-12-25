@@ -1,0 +1,5 @@
+studio/inbox/*
+!studio/inbox/README.md
+studio/out/
+__pycache__/
+.DS_Store
