@@ -4,7 +4,7 @@ var LEAVES=['Setup','Stop','Size'],STEPS=[
  ['Is price at a level you marked earlier?','A level you drew before price got there, not one you just noticed.','Wait','Set an alert at your level and step away from the chart.'],
  ['Do you know where you are wrong?','That price is your stop. Decide it before you enter.','Skip this trade','Without a stop, you don\'t know what you are risking.'],
  ['Is the reward worth the risk in your plan?','Measure to your objective in R. Use the minimum you wrote down.','Skip this trade','There isn\'t enough room. Another setup will come.'],
- ['Is the size worked out from that stop?','Money at risk divided by the distance to your stop. Round down.','Work out the size first','Use the position size tool on the main site, then come back to this question.'],
+ ['Is the size worked out from that stop?','Money at risk divided by the distance to your stop. Round down.','Work out the size first','Divide the money you can lose by the distance to your stop, then come back to this question.'],
  ['Are you calm, and inside today\'s loss limit?','Be honest. Trying to win back a loss counts as a no.','Stop for today','Close the platform. The next session will still be there.']];
 Gate.start(function(){
 var q=SJ.$('ckq'),f=SJ.$('ckf'),at=0,stop=-1,esc=SJ.esc,Q=SJ.preview?'?preview':'',n=STEPS.length,per=n/LEAVES.length,P='M0 0C28 -22 38 -64 0 -112C-38 -64 -28 -22 0 0Z',A=[-63,0,63],TX=[[276,362],[490,272],[704,362]];

@@ -1,4 +1,4 @@
-/* SJ Trades: header, footer, cursor, line drawings and movement shared by every page. */
+/* SJ Trades: header, footer, line drawings and movement shared by every page. */
 var SJ=(function(){
 var $=function(i){return document.getElementById(i)},D=document,R=D.documentElement,CFG=window.SITE||{},SOC=window.SOCIAL||{};
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -51,7 +51,7 @@ function logos(){all('[data-logo]').forEach(function(i){i.src=light()?'logo-mark
 (function(){
   var hd=$('hd'),ft=$('ft'),page=D.body.getAttribute('data-page')||'',mem=D.body.hasAttribute('data-members');
   var nav=mem?[['members.html',"Members' area",'members'],['journal.html','Journal','journal'],['checklist.html','Checklist','checklist'],['members.html#livestreams','Live sessions',''],['index.html','Main site','']]
-    :[['index.html#method','Method',''],['lessons.html','Lessons','lessons'],['index.html#mentorship','Mentorship','']].concat((CFG.results||[]).length||EX?[['performance.html'+(EX?'?example':''),'Results','performance']]:[],[['about.html','About','about']]);
+    :[['index.html#method','Method',''],['lessons.html','Lessons','lessons'],['index.html#plans','Mentorship','']].concat((CFG.results||[]).length||EX?[['performance.html'+(EX?'?example':''),'Results','performance']]:[],[['about.html','About','about']]);
   if(mem&&PV)nav.forEach(function(n){if(n[0]!=='index.html')n[0]=n[0].replace('.html','.html?preview')});
   var links=nav.map(function(n){return '<a href="'+n[0]+'"'+(n[2]&&n[2]===page?' aria-current="page"':'')+'>'+n[1]+'</a>'}).join('');
   var cta=mem?'<span class="wh" id="whoami"></span>':'<a class="b p" href="members.html" data-m>Member login</a>',N=CFG.notice||{},hide=false;try{hide=sessionStorage.getItem('sj-n')==='1'}catch(e){}
@@ -63,7 +63,7 @@ function logos(){all('[data-logo]').forEach(function(i){i.src=light()?'logo-mark
   if(mb){mb.onclick=function(){menu(!mm.classList.contains('open'))};mm.onclick=function(e){if(e.target.closest('a'))menu(false)};addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.classList.contains('open')){menu(false);mb.focus()}});matchMedia('(min-width:1021px)').addEventListener('change',function(){menu(false)});
     $('look2').onclick=$('look').onclick=function(){var t=light()?'dark':'light';R.setAttribute('data-look',t);try{localStorage.setItem('sj-look',t)}catch(e){}logos();dispatchEvent(new Event('sj-look'))}}
   var social=['instagram','youtube','x','telegram','discord'].filter(function(k){return SOC[k]}),nm={instagram:'Instagram',youtube:'YouTube',x:'X',telegram:'Telegram',discord:'Discord'};
-  if(ft)ft.outerHTML='<footer><div class="w"><div class="ft"><div><a class="lg" href="index.html"><img src="logo-mark-dark.svg" alt="" data-logo width="42" height="42">SJ Trades</a><p class="fine-print" style="border:0;margin:0;padding:10px 0 0">Trading mentorship by Sreejith.</p></div><div><h4>Learn</h4><a href="lessons.html">Lessons</a><a href="index.html#method">Method</a><a href="index.html#sizing">Position size</a></div><div><h4>Join</h4><a href="index.html#plans">Plans</a><a href="members.html">Member login</a><a href="about.html">About</a></div><div><h4>Follow</h4>'+social.map(function(k){return '<a href="'+esc(SOC[k])+'" target="_blank" rel="noopener">'+nm[k]+'</a>'}).join('')+'</div></div><p class="fine-print">Education only, not investment advice. Trading carries a risk of loss, and past results don\'t promise future ones. Example charts use made-up prices. Lessons draw on ideas from ICT, MMXM and GXTrades. Site version '+esc(CFG.version)+'.</p></div></footer>';
+  if(ft)ft.outerHTML='<footer><div class="w"><div class="ft"><div><a class="lg" href="index.html"><img src="logo-mark-dark.svg" alt="" data-logo width="42" height="42">SJ Trades</a><p class="fine-print" style="border:0;margin:0;padding:10px 0 0">Trading mentorship by Sreejith.</p></div><div><h4>Learn</h4><a href="lessons.html">Lessons</a><a href="index.html#method">Method</a></div><div><h4>Join</h4><a href="index.html#plans">Plans</a><a href="members.html">Member login</a><a href="about.html">About</a></div><div><h4>Follow</h4>'+social.map(function(k){return '<a href="'+esc(SOC[k])+'" target="_blank" rel="noopener">'+nm[k]+'</a>'}).join('')+'</div></div><p class="fine-print">Education only, not investment advice. Trading carries a risk of loss, and past results don\'t promise future ones. Example charts use made-up prices. Lessons draw on ideas from ICT, MMXM and GXTrades. Site version '+esc(CFG.version)+'.</p></div></footer>';
   setTimeout(logos,0);
   all('[data-ask]').forEach(function(a){a.href=ASK;if(out(ASK)){a.target='_blank';a.rel='noopener'}});
   all('[data-art]').forEach(function(e){e.innerHTML=ART[e.getAttribute('data-art')]()});
@@ -81,22 +81,9 @@ if(!RM)requestAnimationFrame(run);
   function st(){h.classList.toggle('stuck',scrollY>24);if(RM)h.style.setProperty('--p',goal())}addEventListener('scroll',st,{passive:true});st();
   tick(function(t,dt){var g=goal(),q=p<0?g:damp(p,g,12,dt);if(Math.abs(q-g)<.00005)q=g;if(q!==p){p=q;h.style.setProperty('--p',p.toFixed(5))}})})();
 
-/* ---- the cursor is a small leaf. It turns gently, and opens into three over anything you can press ---- */
-var host=function(){};
-(function(){if(!FINE||RM)return;var c=D.createElement('canvas'),x=c.getContext('2d'),W,H,d,open=0,want=0,hid=false,ang=-.7,al=0,px=0,py=0,box=null,LF=new Path2D('M0 0C28 22 38 64 0 112C-38 64 -28 22 0 0Z');
-  c.id='cu';c.setAttribute('aria-hidden','true');D.body.appendChild(c);host=function(el){(el||D.body).appendChild(c)};
-  function size(){d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d}size();addEventListener('resize',size);
-  function over(e){var q=e&&e.closest;want=q&&e.closest('a,button,summary,label.up2')?1:0;hid=!!(q&&e.closest('input,textarea,select,iframe')&&!e.closest('.up2'))}
-  addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;M.x=e.clientX;M.y=e.clientY;if(!M.on){M.on=true;R.classList.add('fine')}over(e.target)},{passive:true});
-  R.addEventListener('mouseleave',function(){M.on=false});addEventListener('scroll',function(){if(M.on)over(D.elementFromPoint(M.x,M.y))},{passive:true});
-  tick(function(t,dt){al=damp(al,M.on&&!hid?1:0,16,dt);if(box){x.setTransform(d,0,0,d,0,0);x.clearRect(box[0],box[1],box[2],box[3]);box=null}if(al<.02){px=M.x;py=M.y;return}
-    var vx=(M.x-px)/dt*16;px=M.x;py=M.y;ang=damp(ang,-.7+Math.max(-.22,Math.min(.22,vx*.01)),4,dt);open=damp(open,want,7,dt);
-    /* the leaf's tip is the exact point you click */
-    var s=.25,ln=112*s,sx=M.x-Math.sin(ang)*ln,sy=M.y+Math.cos(ang)*ln,L=light(),A=L?'#5e2f6e':'#ecd0fa';x.setTransform(d,0,0,d,0,0);
-    function lf(r,z,o){x.save();x.translate(sx,sy);x.rotate(ang+Math.PI+r);x.scale(s*z,s*z);x.globalAlpha=al*o;x.fillStyle=A;x.fill(LF);x.globalAlpha=al;x.strokeStyle=L?'#f5efe6':'#170c1e';x.lineWidth=1/s;x.stroke(LF);x.restore()}
-    if(open>.03){lf(-1.05*open,.8*open,.8);lf(1.05*open,.8*open,.8)}lf(0,1,1);x.globalAlpha=1;box=[sx-46,sy-46,92,92]});
-  D.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.b[data-m]'),r;if(!b)return;r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*12+'px,'+((e.clientY-r.top)/r.height-.5)*9+'px)';if(!b._m){b._m=1;b.addEventListener('pointerleave',function(){b.style.transform=''})}},{passive:true});
-})();
+/* the soft light in the opening follows the mouse, and the main buttons lean towards it a little */
+addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;M.x=e.clientX;M.y=e.clientY;M.on=true},{passive:true});
+if(FINE&&!RM)D.addEventListener('pointermove',function(e){var b=e.target.closest&&e.target.closest('.b[data-m]'),r;if(!b)return;r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left)/r.width-.5)*12+'px,'+((e.clientY-r.top)/r.height-.5)*9+'px)';if(!b._m){b._m=1;b.addEventListener('pointerleave',function(){b.style.transform=''})}},{passive:true});
 
 /* ---- headings rise word by word, lines draw across, drawings draw themselves ---- */
 function split(h){if(h._s)return;h._s=1;var i=0;h.setAttribute('aria-label',h.textContent.replace(/\s+/g,' ').trim());
@@ -109,5 +96,5 @@ all('main .s').forEach(function(s){var l=D.createElement('i');l.className='uvl';
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-m][href="members.html"]');if(!a||RM||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();D.body.classList.add('leaving');setTimeout(function(){location.href=a.href},260)});
 addEventListener('pageshow',function(){D.body.classList.remove('leaving')});
 
-return{$:$,all:all,cfg:CFG,soc:SOC,icon:ICON,esc:esc,ask:ASK,out:out,example:EX,preview:PV,reduce:RM,fine:FINE,mouse:M,tick:tick,clamp:cl,ease:ez,damp:damp,light:light,reveal:reveal,art:ART,leaf:leaf,mark:MARK,grow:grow,host:function(el){host(el)}};
+return{$:$,all:all,cfg:CFG,soc:SOC,icon:ICON,esc:esc,ask:ASK,out:out,example:EX,preview:PV,reduce:RM,mouse:M,tick:tick,clamp:cl,ease:ez,damp:damp,light:light,reveal:reveal,art:ART,leaf:leaf,mark:MARK,grow:grow};
 })();

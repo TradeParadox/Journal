@@ -32,12 +32,12 @@ var LS=[
  ['Measure to your stop.','If you buy at 104 and your stop is at 101.50, each unit can lose 2.50.',S(L(110,520,110)+T(110,96,'Entry 104',24)+L(110,520,290)+T(110,324,'Stop 101.50',24)+A(580,118,282)+T(606,210,'2.50',34,P))],
  ['Divide.','₹5,000 at risk, divided by 2.50 per unit, gives 2,000 units.',S(box(60,110,200,170,'₹5,000','At risk')+T(290,210,'÷',44,P,'middle')+box(320,110,180,170,'2.50','Per unit')+T(530,210,'=',44,P,'middle')+box(560,110,190,170,'2,000','Units'))],
  ['Check the total before you click.','2,000 units at 104 is a ₹2,08,000 position. If that is more than you can hold, reduce the size and never move the stop to make it fit.',S(box(200,110,400,180,'₹2,08,000','Position value'))],
- ['Round down.','Match your market\'s lot size and always round down. You can try your own numbers with the free position size tool on the home page.',S(box(120,120,250,160,'2,340','Exact answer')+T(400,214,'→',44,P,'middle')+box(430,120,250,160,'2,300','Lots of 50'))]]}];
+ ['Round down.','Match your market\'s lot size and always round down.',S(box(120,120,250,160,'2,340','Exact answer')+T(400,214,'→',44,P,'middle')+box(430,120,250,160,'2,300','Lots of 50'))]]}];
 $('tp').innerHTML=LS.map(function(l,i){return '<button class="pn sp rv" style="--n:'+i%2+'" data-i="'+i+'">'+l.s[i===1?2:i===2?3:i===3?1:0][2]+'<div><small>'+l.lv+', '+l.s.length+' slides</small><h3>'+l.n+'</h3><p>'+l.d+'</p></div></button>'}).join('');
 if(SJ.soc.youtube)$('yt').href=SJ.soc.youtube;else $('yt').remove();
 var D=$('car'),tr,cur=0,back=null,aim=null;
 function open(i){var l=LS[i];D.innerHTML='<div class="in"><div class="tr" tabindex="0" aria-label="'+l.n+', slides">'+l.s.map(function(s){return '<section>'+s[2]+'<h3>'+s[0]+'</h3><p>'+s[1]+'</p></section>'}).join('')+'</div><div class="bs" aria-hidden="true">'+l.s.map(function(){return '<i></i>'}).join('')+'</div><div class="cb"><span id="cnt" aria-live="polite"></span><button class="b" id="pv">Back</button><button class="b p" id="nx2">Next</button><button class="ic" id="cx" aria-label="Close lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>';
-  D.setAttribute('aria-label',l.n);D.showModal();SJ.host(D);document.documentElement.style.overflow='hidden';tr=D.querySelector('.tr');cur=0;var n=l.s.length,bd=[].slice.call(D.querySelectorAll('.bs i'));
+  D.setAttribute('aria-label',l.n);D.showModal();document.documentElement.style.overflow='hidden';tr=D.querySelector('.tr');cur=0;var n=l.s.length,bd=[].slice.call(D.querySelectorAll('.bs i'));
   function show(){$('cnt').innerHTML='<i>'+l.n+', </i>'+(cur+1)+' of '+n;bd.forEach(function(b,k){b.className=k<cur?'on':k===cur?'on at':''});$('pv').disabled=cur===0;$('nx2').textContent=cur===n-1?'Finish':'Next'}
   function go(k){cur=aim=Math.max(0,Math.min(n-1,k));tr.scrollTo({left:cur*tr.clientWidth,behavior:SJ.reduce?'auto':'smooth'});show()}
   ['pointerdown','wheel','touchstart'].forEach(function(v){tr.addEventListener(v,function(){aim=null},{passive:true})});
@@ -45,6 +45,6 @@ function open(i){var l=LS[i];D.innerHTML='<div class="in"><div class="tr" tabind
   $('pv').onclick=function(){go(cur-1)};$('nx2').onclick=function(){cur===n-1?D.close():go(cur+1)};$('cx').onclick=function(){D.close()};
   D.onkeydown=function(e){if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}};show();$('nx2').focus({preventScroll:true})}
 $('tp').onclick=function(e){var b=e.target.closest('button');if(b){back=b;open(+b.dataset.i)}};
-D.addEventListener('click',function(e){if(e.target===D)D.close()});D.addEventListener('close',function(){SJ.host(null);document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true})});
+D.addEventListener('click',function(e){if(e.target===D)D.close()});D.addEventListener('close',function(){document.documentElement.style.overflow='';if(back)back.focus({preventScroll:true})});
 SJ.reveal();
 })();

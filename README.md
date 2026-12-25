@@ -67,11 +67,11 @@ In Vercel: **Project -> Settings -> Domains -> Add**. Vercel shows the DNS recor
 - Supabase's free plan pauses projects after a week of no activity. Opening the project dashboard wakes it up.
 - Supabase's built-in email sender has a low hourly limit. For many users, add your own SMTP provider under **Authentication -> SMTP Settings**.
 
-## Site version 32: where to change things
+## Site version 33: where to change things
 
 | Page | File |
 |---|---|
-| Home: opening animation, chart, method, member features, plans, position size, live prices, contact | `index.html`, `home.js` |
+| Home: opening animation, method, education, plans, about, live prices, contact, member features | `index.html`, `home.js` |
 | Lessons | `lessons.html`, `lessons.js` |
 | About | `about.html` |
 | Results | `performance.html` |
@@ -83,8 +83,8 @@ In Vercel: **Project -> Settings -> Domains -> Add**. Vercel shows the DNS recor
 - `social.js`: social links and the Discord invite. The free community and its live member count appear once the invite is set.
 - `checklist.js`: the six questions, two for each leaf (the list at the top).
 - `lessons.js`: the free swipeable lessons.
-- `site.css`: colours, letters and shapes. `site.js`: header, footer, cursor and line drawings.
-- `home.js` keeps the original home page animation: the logo opening, the changing headline word, the centre logo that draws itself on scroll, the self-playing chart, the cards that take turns, and the sections that unveil. Keep these in any redesign.
+- `site.css`: colours, letters and shapes. `site.js`: header, footer and line drawings.
+- `home.js` keeps the original home page animation: the logo opening, the changing headline word, the cards that take turns, and the sections that unveil. The home page text and letters are the original ones. The background logo, the three-trade chart, the position size calculator and the custom cursor were removed on request in version 33.
 - `members-v2.sql`: run once in Supabase after `members.sql`. It adds lesson levels, session dates and "Coming soon" lessons.
 - Lessons, live sessions, recordings and weekly practice are rows in the Supabase table `member_content`. Never put them in this repository.
 - `?preview` on the members' pages shows made-up examples. It works on this computer and on Vercel test links, never on the live address.
