@@ -1,9 +1,15 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [{ "type": "host", "value": "sreejithtradeparadox.vercel.app" }],
-      "destination": "https://sjtrades.vercel.app/:path*",
+      "destination": "https://sjtrades.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [{ "type": "host", "value": "sreejithtradeparadox.vercel.app" }],
+      "destination": "https://sjtrades.vercel.app/:path+",
       "permanent": true
     }
   ]
