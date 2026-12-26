@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "sreejithtradeparadox.vercel.app" }],
+      "destination": "https://sjtrades.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}

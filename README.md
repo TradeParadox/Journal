@@ -2,7 +2,7 @@
 
 A trading journal with login. Static site (no build step), Supabase for accounts and data, Vercel for hosting.
 
-Target address: `https://sreejithtradeparadox.vercel.app`
+Address: `https://sjtrades.vercel.app` (the old `sreejithtradeparadox.vercel.app` only forwards here, see `vercel.json`)
 (Vercel project names must be lowercase. If the name is taken, Vercel will tell you; pick a close one such as `sreejith-trade-paradox`.)
 
 ## Files
@@ -20,7 +20,7 @@ Target address: `https://sreejithtradeparadox.vercel.app`
 2. Open **SQL Editor**, click **New query**, paste everything from `schema.sql`, and press **Run**.
 3. Open **Project Settings -> API**. Copy the **Project URL** and the **anon public** key into `config.js`.
 4. Open **Authentication -> URL Configuration**:
-   - Site URL: `https://sreejithtradeparadox.vercel.app`
+   - Site URL: `https://sjtrades.vercel.app`
    - Redirect URLs: add the same address (and `http://localhost:3000` if you test locally).
 5. Optional while testing: **Authentication -> Providers -> Email**, turn off "Confirm email" so sign-ups log in immediately. Turn it back on before sharing the site.
 
