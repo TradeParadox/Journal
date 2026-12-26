@@ -2,7 +2,7 @@
 
 A trading journal with login. Static site (no build step), Supabase for accounts and data, Vercel for hosting.
 
-Address: `https://sjtrades.vercel.app` (the old `sreejithtradeparadox.vercel.app` only forwards here, see `vercel.json`)
+Address: `https://sjtrades.vercel.app`
 (Vercel project names must be lowercase. If the name is taken, Vercel will tell you; pick a close one such as `sreejith-trade-paradox`.)
 
 ## Files
