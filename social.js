@@ -5,5 +5,5 @@ window.SOCIAL = {
   youtube: "https://www.youtube.com/@sreejith_trades",
   x: "https://x.com/sreejith_trades",
   telegram: "",
-  discord: ""
+  discord: "https://discord.gg/sHyBUnuxp3"
 };

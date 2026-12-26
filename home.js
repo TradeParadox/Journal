@@ -15,7 +15,8 @@ if(!RM){var n=0;SJ.all('.hero h1 .l>span:not(.gw)').forEach(function(l){var t=l.
   function scr(to){var f=0,from=w.textContent,m=Math.max(from.length,to.length),q=[],i;for(i=0;i<m;i++)q.push({to:to[i]||'',s:Math.floor(Math.random()*10),e:Math.floor(Math.random()*10)+12,fr:from[i]||''});
     (function step(){var o='',d=0;q.forEach(function(c){if(f>=c.e){d++;o+=c.to}else if(f>=c.s)o+=CH[Math.floor(Math.random()*CH.length)];else o+=c.fr});w.textContent=o;f++;if(d<q.length)requestAnimationFrame(step)})()}
   setInterval(function(){if(document.hidden||scrollY>innerHeight||H.classList.contains('pre'))return;k=(k+1)%L.length;scr(L[k])},3200)})();
-$('sico').insertAdjacentHTML('beforeend',['x','instagram','youtube','telegram','discord'].filter(function(k){return S[k]}).map(function(k){return '<a href="'+esc(S[k])+'" target="_blank" rel="noopener" aria-label="'+{x:'X',instagram:'Instagram',youtube:'YouTube',telegram:'Telegram',discord:'Discord'}[k]+'">'+SJ.icon[k]+'</a>'}).join(''));
+/* the Discord button opens your invite from social.js; until there is one it goes to "Say hello" */
+(function(){var d=$('dc');d.insertAdjacentHTML('afterbegin',SJ.icon.discord);if(S.discord){d.href=S.discord;d.target='_blank';d.rel='noopener'}})();
 
 /* ---- stars, a light that follows the mouse, and the opening sinking away as you scroll ---- */
 (function(){var h=document.querySelector('.hero'),hc=h.querySelector('.hc'),c=$('dust'),x=c.getContext('2d'),W=0,Q=0,P=[],mx=72,my=28,s=-1;if(RM)return;
@@ -65,11 +66,9 @@ $('fe').innerHTML=[['Lessons','Beginner to advanced, in the order you should lea
   function build(){$('mt').innerHTML=A.concat(B).join('')}
   Promise.allSettled([crypto(),fx()]).then(function(r){if(r[0].status==='fulfilled'){src.push('Crypto: Binance, 24-hour change.');setInterval(function(){if(!document.hidden)crypto().then(build).catch(function(){})},60000)}if(r[1].status==='fulfilled')src.push('Currencies: European Central Bank daily rates.');if(!src.length)return;$('src').textContent=src.join(' ');build();$('mkt').hidden=false})})();
 
-/* ---- say hello, and the free community once there is a Discord invite ---- */
+/* ---- say hello, and the free community ---- */
 (function(){var K=[['discord','Discord','Our free community'],['instagram','Instagram','Daily trade thoughts'],['youtube','YouTube','Lessons and reviews'],['x','X','Short notes'],['telegram','Telegram','Updates and messages']];
-  $('so').innerHTML=(C.whatsapp?[['whatsapp','WhatsApp','Message me directly']]:[]).concat(K).filter(function(k){return k[0]==='whatsapp'||S[k[0]]}).map(function(k){return '<a id="c-'+k[0]+'" href="'+esc(k[0]==='whatsapp'?C.whatsapp:S[k[0]])+'" target="_blank" rel="noopener">'+k[1]+'<span>'+k[2]+'</span></a>'}).join('');
-  var m=/(?:discord\.gg|discord\.com\/invite)\/([\w-]+)/.exec(S.discord||'');if(!m)return;
-  fetch('https://discord.com/api/v10/invites/'+m[1]+'?with_counts=true').then(function(r){return r.ok?r.json():0}).then(function(j){if(j&&j.approximate_member_count)$('c-discord').lastChild.textContent='Free community: '+j.approximate_member_count.toLocaleString('en-IN')+' members, '+j.approximate_presence_count.toLocaleString('en-IN')+' online now'}).catch(function(){})})();
+  $('so').innerHTML=(C.whatsapp?[['whatsapp','WhatsApp','Message me directly']]:[]).concat(K).filter(function(k){return k[0]==='whatsapp'||S[k[0]]}).map(function(k){return '<a id="c-'+k[0]+'" href="'+esc(k[0]==='whatsapp'?C.whatsapp:S[k[0]])+'" target="_blank" rel="noopener">'+k[1]+'<span>'+k[2]+'</span></a>'}).join('');})();
 
 SJ.reveal();
 })();

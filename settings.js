@@ -1,7 +1,7 @@
 /* Everything you may want to change on the site, in one place. Leave "" or null for anything you do not have yet.
    This file is public: never put lesson links, member names or passwords here. */
 window.SITE = {
-  version: "33",
+  version: "34",
   // A small message at the bottom of the screen, for example { bold: "New lesson.", text: "Read it on the Lessons page." }. Leave text empty to hide it.
   notice: { bold: "", text: "" },
 
