@@ -67,7 +67,7 @@ In Vercel: **Project -> Settings -> Domains -> Add**. Vercel shows the DNS recor
 - Supabase's free plan pauses projects after a week of no activity. Opening the project dashboard wakes it up.
 - Supabase's built-in email sender has a low hourly limit. For many users, add your own SMTP provider under **Authentication -> SMTP Settings**.
 
-## Site version 34: where to change things
+## Site version 35: where to change things
 
 | Page | File |
 |---|---|
@@ -80,7 +80,8 @@ In Vercel: **Project -> Settings -> Domains -> Add**. Vercel shows the DNS recor
 | Checklist | `checklist.html` |
 
 - `settings.js`: plan prices, WhatsApp link, trading results, small notice. Everything in it is public.
-- `social.js`: social links and the Discord invite. The "Join free Discord" button on the opening screen, the menu, "Say hello" and the footer use this invite.
+- `api/discord.js`: runs on Vercel and gets the live Discord member and online numbers. It has its own copy of the invite code.
+- `social.js`: social links and the Discord invite. The "Join free Discord" button on the opening screen, the community section with its live member and online numbers, the menu and the footer use this invite.
 - `checklist.js`: the six questions, two for each leaf (the list at the top).
 - `lessons.js`: the free swipeable lessons.
 - `site.css`: colours, letters and shapes. `site.js`: header, footer and line drawings.

@@ -66,8 +66,16 @@ $('fe').innerHTML=[['Lessons','Beginner to advanced, in the order you should lea
   function build(){$('mt').innerHTML=A.concat(B).join('')}
   Promise.allSettled([crypto(),fx()]).then(function(r){if(r[0].status==='fulfilled'){src.push('Crypto: Binance, 24-hour change.');setInterval(function(){if(!document.hidden)crypto().then(build).catch(function(){})},60000)}if(r[1].status==='fulfilled')src.push('Currencies: European Central Bank daily rates.');if(!src.length)return;$('src').textContent=src.join(' ');build();$('mkt').hidden=false})})();
 
-/* ---- say hello, and the free community ---- */
-(function(){var K=[['discord','Discord','Our free community'],['instagram','Instagram','Daily trade thoughts'],['youtube','YouTube','Lessons and reviews'],['x','X','Short notes'],['telegram','Telegram','Updates and messages']];
+/* ---- the free Discord: real numbers from api/discord.js, checked every two minutes. If there is no answer, only the button shows ---- */
+(function(){if(!S.discord)return;$('community').hidden=false;var a=$('dc2');a.href=S.discord;a.insertAdjacentHTML('afterbegin',SJ.icon.discord);
+  var now={dm:0,do:0},want=null,seen=RM||!('IntersectionObserver' in window);
+  function show(){if(!want||!seen)return;['dm','do'].forEach(function(k){var e=$(k),f=now[k],to=want[k],t0=null;now[k]=to;if(RM||f===to){e.textContent=to.toLocaleString('en-IN');return}requestAnimationFrame(function g(t){if(t0===null)t0=t;var q=cl((t-t0)/1100);e.textContent=Math.round(f+(to-f)*ez(q)).toLocaleString('en-IN');if(q<1)requestAnimationFrame(g)})})}
+  function get(){fetch('api/discord').then(function(r){return r.ok?r.json():0}).then(function(j){if(!j||!(j.members>0))return;want={dm:j.members,do:j.online||0};$('dml').textContent=want.dm===1?'Member':'Members';SJ.all('#dx .dn').forEach(function(e){e.hidden=false});show()}).catch(function(){})}
+  if(!seen)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();seen=true;setTimeout(show,350)}},{threshold:.35}).observe($('dx'));
+  get();setInterval(function(){if(!document.hidden)get()},120000)})();
+
+/* ---- say hello ---- */
+(function(){var K=[['instagram','Instagram','Daily trade thoughts'],['youtube','YouTube','Lessons and reviews'],['x','X','Short notes'],['telegram','Telegram','Updates and messages']];
   $('so').innerHTML=(C.whatsapp?[['whatsapp','WhatsApp','Message me directly']]:[]).concat(K).filter(function(k){return k[0]==='whatsapp'||S[k[0]]}).map(function(k){return '<a id="c-'+k[0]+'" href="'+esc(k[0]==='whatsapp'?C.whatsapp:S[k[0]])+'" target="_blank" rel="noopener">'+k[1]+'<span>'+k[2]+'</span></a>'}).join('');})();
 
 SJ.reveal();

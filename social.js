@@ -1,4 +1,5 @@
 /* Add your social links here, between the quotes. Leave "" for any you do not have yet.
+   If you change the Discord invite, change it in api/discord.js too.
    Example: instagram: "https://instagram.com/yourhandle" */
 window.SOCIAL = {
   instagram: "https://www.instagram.com/sreejith_trades",
